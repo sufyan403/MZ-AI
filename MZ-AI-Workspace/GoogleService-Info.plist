@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyBet8rN74j9jOBmu3-n0flYUE_GB_-Y7w4</string>
+	<key>GCM_SENDER_ID</key>
+	<string>87128415068</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.mzai.pro.mac</string>
+	<key>PROJECT_ID</key>
+	<string>mz-ai-aaa8a</string>
+	<key>STORAGE_BUCKET</key>
+	<string>mz-ai-aaa8a.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false/>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false/>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true/>
+	<key>IS_GCM_ENABLED</key>
+	<true/>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true/>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:87128415068:ios:6e23979859058d22853f99</string>
+</dict>
+</plist>
