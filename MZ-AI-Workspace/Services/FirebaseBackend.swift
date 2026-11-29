@@ -239,15 +239,27 @@ enum FirebaseBackend {
             let task = Task { @MainActor in
                 do {
                     let (body, hasFiles) = try ChatPayload.make(for: request)
-                    var urlRequest = URLRequest(url: BackendConfig.endpoint(hasFiles ? BackendConfig.fileChatFunction : BackendConfig.chatFunction))
-                    urlRequest.httpMethod = "POST"
-                    urlRequest.timeoutInterval = BackendConfig.timeout
-                    urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
-                    urlRequest.setValue("text/event-stream", forHTTPHeaderField: "Accept")
-                    urlRequest.httpBody = try JSONSerialization.data(withJSONObject: body)
+                    let payload = try JSONSerialization.data(withJSONObject: body)
+                    @MainActor func post(_ function: String) async throws -> (URLSession.AsyncBytes, URLResponse, Int) {
+                        var urlRequest = URLRequest(url: BackendConfig.endpoint(function))
+                        urlRequest.httpMethod = "POST"
+                        urlRequest.timeoutInterval = BackendConfig.timeout
+                        urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+                        urlRequest.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+                        urlRequest.httpBody = payload
+                        let (bytes, response) = try await URLSession.shared.bytes(for: urlRequest)
+                        return (bytes, response, (response as? HTTPURLResponse)?.statusCode ?? 0)
+                    }
 
-                    let (bytes, response) = try await URLSession.shared.bytes(for: urlRequest)
-                    let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+                    var (bytes, response, status) = try await post(
+                        hasFiles ? BackendConfig.fileChatFunction : BackendConfig.chatFunction
+                    )
+                    // If uploadFile is refused (403: Google blocks the call; 401: its
+                    // OpenRouter key is wrong), the chat function takes the same
+                    // OpenRouter body, files included.
+                    if hasFiles, status == 401 || status == 403 {
+                        (bytes, response, status) = try await post(BackendConfig.chatFunction)
+                    }
                     guard status == 200 else {
                         var data = Data()
                         for try await byte in bytes { data.append(byte) }
