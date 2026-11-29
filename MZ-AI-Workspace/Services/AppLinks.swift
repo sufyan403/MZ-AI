@@ -12,8 +12,10 @@ enum AppLinks {
     /// Where Contact Support writes to. Empty opens a new email with the
     /// subject filled in and no recipient.
     static let supportEmail = ""
-    static let privacyPolicy: URL? = nil
-    static let termsOfService: URL? = nil
+    /// Contact Support opens this page; the email above is only a fallback.
+    static let contactUs: URL? = URL(string: "https://sites.google.com/view/mz-contact/contactus")
+    static let privacyPolicy: URL? = URL(string: "https://sites.google.com/view/mz-ai/privacy")
+    static let termsOfService: URL? = URL(string: "https://sites.google.com/view/mzaiwork/terms")
     /// The Mac App Store id, for Rate App (e.g. "1234567890").
     static let appStoreID = ""
 }

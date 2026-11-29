@@ -485,6 +485,7 @@ extension AppModel {
     }
 
     func contactSupport() {
+        if let url = AppLinks.contactUs, NSWorkspace.shared.open(url) { return }
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
         let os = ProcessInfo.processInfo.operatingSystemVersionString

@@ -19,9 +19,9 @@ import os
 
 /// The product ids — match these in App Store Connect.
 enum ProductID {
-    static let weekly = "muse.pro.weekly"
-    static let monthly = "muse.pro.monthly"
-    static let yearly = "muse.pro.yearly"
+    static let weekly = "com.mz.ai.weekly"
+    static let monthly = "com.mz.ai.monthly"
+    static let yearly = "com.mz.ai.yearly"
 
     static let all = [weekly, monthly, yearly]
 }
