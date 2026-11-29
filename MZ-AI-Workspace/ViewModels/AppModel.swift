@@ -97,6 +97,8 @@ final class AppModel {
     var toast: Toast?
     var sheet: AppSheet?
     var prompt: TextPrompt?
+    /// A send with files waiting for the AI file consent alert.
+    var pendingFileSend: (() -> Void)?
     var isEditingWidgets = false
 
     // MARK: Settings
@@ -168,6 +170,7 @@ final class AppModel {
         static let freeChatQueriesUsed = "free.chatQueriesUsed"
         static let freeBoardsCreated = "free.boardsCreated"
         static let freeNotesCreated = "free.notesCreated"
+        static let aiFileConsent = "privacy.aiFileConsent"
     }
 
     // MARK: Init
@@ -406,11 +409,41 @@ final class AppModel {
         chat.send(trimmed, attachments: attachments, isOffline: isOffline, instructions: instructions(for: projectID))
     }
 
+    // MARK: AI file consent
+
+    /// Runs `send` at once when there are no files or the person has agreed
+    /// before. Otherwise asks first; declining leaves the files unsent, and
+    /// the alert comes back on the next send with files until they agree.
+    func withFileConsent(for files: [Attachment], _ send: @escaping () -> Void) {
+        guard !files.isEmpty, !defaults.bool(forKey: Keys.aiFileConsent) else {
+            send()
+            return
+        }
+        pendingFileSend = send
+    }
+
+    func agreeToFileConsent() {
+        defaults.set(true, forKey: Keys.aiFileConsent)
+        let send = pendingFileSend
+        pendingFileSend = nil
+        send?()
+    }
+
+    func declineFileConsent() {
+        pendingFileSend = nil
+    }
+
     /// The Home composer's send: its text and attachments, then clear it.
     func sendHomeComposer() {
         let text = home.composer
         let files = home.attachments
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !files.isEmpty else { return }
+        withFileConsent(for: files) { [weak self] in self?.sendHomeComposerNow() }
+    }
+
+    private func sendHomeComposerNow() {
+        let text = home.composer
+        let files = home.attachments
         // Check before clearing, so a blocked message stays in the composer.
         guard allowChatQuery() else { return }
         home.composer = ""

@@ -167,10 +167,12 @@ struct ChatView: View {
             showsImageButton: true,
             attachments: vm.attachments,
             onSend: {
-                vm.sendDraft(
-                    isOffline: app.isOffline,
-                    instructions: app.instructions(for: vm.chat?.projectID)
-                )
+                app.withFileConsent(for: vm.attachments) {
+                    vm.sendDraft(
+                        isOffline: app.isOffline,
+                        instructions: app.instructions(for: vm.chat?.projectID)
+                    )
+                }
             },
             onStop: { vm.stop() },
             onAttach: { app.attach(to: .chat) },

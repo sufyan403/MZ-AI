@@ -62,6 +62,18 @@ struct ContentView: View {
         } message: { prompt in
             if !prompt.message.isEmpty { Text(prompt.message) }
         }
+        .alert(
+            "Send files to Muse?",
+            // The buttons clear the request themselves; dismissing here first
+            // could drop the send before "Agree & Send" runs.
+            isPresented: Binding(get: { app.pendingFileSend != nil }, set: { _ in })
+        ) {
+            Button("Agree & Send") { app.agreeToFileConsent() }
+                .keyboardShortcut(.defaultAction)
+            Button("Cancel", role: .cancel) { app.declineFileConsent() }
+        } message: {
+            Text("To answer you, Muse securely sends the images and documents you attach to our AI service for processing. They are used only to answer your request and are not stored on our servers.")
+        }
         .task { await app.startPurchases() }
         .animation(Motion.panel, value: app.isSidebarCollapsed)
         .onChange(of: app.network.status) { _, status in

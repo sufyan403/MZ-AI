@@ -14,36 +14,7 @@
 
   ],
   "products" : [
-    {
-      "displayPrice" : "8.99",
-      "familyShareable" : false,
-      "internalID" : "6840338596",
-      "localizations" : [
-        {
-          "description" : "Unlock Full Version with AI",
-          "displayName" : "Unlock Premium Version",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.mzai.monthly",
-      "referenceName" : "Monthly Plan",
-      "type" : "Consumable"
-    },
-    {
-      "displayPrice" : "5.99",
-      "familyShareable" : false,
-      "internalID" : "6840337781",
-      "localizations" : [
-        {
-          "description" : "Unlock Full Version with AI",
-          "displayName" : "Unlock Premium Version",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.mzai.weekly",
-      "referenceName" : "Weekly Plan",
-      "type" : "Consumable"
-    }
+
   ],
   "settings" : {
     "_applicationInternalID" : "6840293088",
@@ -53,7 +24,7 @@
     "_developerTeamID" : "ZWKPM7722S",
     "_disableDialogs" : false,
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 817570846.75447595,
+    "_lastSynchronizedDate" : 817624973.94371498,
     "_locale" : "en_US",
     "_renewalBillingIssuesEnabled" : false,
     "_storefront" : "USA",
@@ -69,7 +40,11 @@
     {
       "id" : "22635311",
       "localizations" : [
-
+        {
+          "description" : "",
+          "displayName" : "Unlock Premium Version",
+          "locale" : "en_US"
+        }
       ],
       "name" : "Most Economic Plans",
       "subscriptions" : [

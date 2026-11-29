@@ -17,5 +17,5 @@ enum AppLinks {
     static let privacyPolicy: URL? = URL(string: "https://sites.google.com/view/mz-ai/privacy")
     static let termsOfService: URL? = URL(string: "https://sites.google.com/view/mzaiwork/terms")
     /// The Mac App Store id, for Rate App (e.g. "1234567890").
-    static let appStoreID = ""
+    static let appStoreID = "6840293088"
 }

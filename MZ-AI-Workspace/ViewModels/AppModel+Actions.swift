@@ -85,7 +85,9 @@ extension AppModel {
         )
         let attached = importAttachments(files)
         guard !attached.isEmpty else { return }
-        startChat(with: "Summarise this document.", attachments: attached)
+        withFileConsent(for: attached) { [weak self] in
+            self?.startChat(with: "Summarise this document.", attachments: attached)
+        }
     }
 
     // MARK: - Prompts
