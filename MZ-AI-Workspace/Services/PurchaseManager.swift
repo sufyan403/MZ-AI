@@ -173,7 +173,18 @@ final class PurchaseManager {
     // MARK: Display helpers
 
     var activePlanName: String? {
-        activeProductID.flatMap(product)?.displayName
+        activeProductID.flatMap(product).map(Self.planName)
+    }
+
+    /// "Weekly", "Monthly", "Yearly" — from the product id, since every
+    /// plan shares one display name in App Store Connect.
+    static func planName(_ product: Product) -> String {
+        switch product.id {
+        case ProductID.weekly: "Weekly"
+        case ProductID.monthly: "Monthly"
+        case ProductID.yearly: "Yearly"
+        default: product.displayName
+        }
     }
 
     /// "$0.77/week" for a monthly or yearly plan.

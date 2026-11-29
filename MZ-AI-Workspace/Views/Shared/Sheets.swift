@@ -418,8 +418,8 @@ struct UpgradeSheet: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(product.displayName)
-                        .font(.system(size: 13.5, weight: .medium))
+                    Text(PurchaseManager.planName(product))
+                        .font(.system(size: 16.5, weight: .bold))
                         .foregroundStyle(ink)
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(product.displayPrice)
@@ -459,7 +459,7 @@ struct UpgradeSheet: View {
             .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(product.displayName), \(product.displayPrice) \(PurchaseManager.periodName(product))")
+        .accessibilityLabel("\(PurchaseManager.planName(product)), \(product.displayPrice) \(PurchaseManager.periodName(product))")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
